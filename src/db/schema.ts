@@ -290,11 +290,11 @@ export const orders = pgTable(
 
     // Shipping details (snapshot at time of order)
     shippingName: varchar("shipping_name", { length: 255 }).notNull(),
-    shippingEmail: varchar("shipping_email", { length: 255 }).notNull(),
+    shippingEmail: varchar("shipping_email", { length: 255 }),
     shippingPhone: varchar("shipping_phone", { length: 20 }).notNull(),
-    shippingAddress: text("shipping_address").notNull(),
-    shippingCity: varchar("shipping_city", { length: 100 }).notNull(),
-    shippingState: varchar("shipping_state", { length: 100 }).notNull(),
+    shippingAddress: text("shipping_address"),
+    shippingCity: varchar("shipping_city", { length: 100 }),
+    shippingState: varchar("shipping_state", { length: 100 }),
     shippingCountry: varchar("shipping_country", { length: 100 })
       .notNull()
       .default("Nigeria"),

@@ -22,6 +22,15 @@ export default async function AdminOrderDetailPage({ params }: Props) {
 
   if (!order) notFound();
 
+  const shippingAddress = [
+    order.shippingAddress,
+    order.shippingCity,
+    order.shippingState,
+    order.shippingCountry,
+  ]
+    .filter((part): part is string => Boolean(part))
+    .join(", ");
+
   return (
     <div className="p-6 md:p-8 max-w-4xl">
       {/* Back */}
@@ -157,7 +166,9 @@ export default async function AdminOrderDetailPage({ params }: Props) {
             <h2 className="font-semibold text-sm mb-4">Customer</h2>
             <div className="space-y-2 text-sm">
               <p className="font-medium">{order.shippingName}</p>
-              <p className="text-muted-foreground">{order.shippingEmail}</p>
+              <p className="text-muted-foreground">
+                {order.shippingEmail ?? "No email provided"}
+              </p>
               <p className="text-muted-foreground">{order.shippingPhone}</p>
               {!order.userId && (
                 <span className="inline-block text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">
@@ -171,11 +182,7 @@ export default async function AdminOrderDetailPage({ params }: Props) {
           <div className="bg-white rounded-2xl border border-border p-5">
             <h2 className="font-semibold text-sm mb-4">Shipping Address</h2>
             <address className="not-italic text-sm text-muted-foreground leading-relaxed">
-              {order.shippingAddress}
-              <br />
-              {order.shippingCity}, {order.shippingState}
-              <br />
-              {order.shippingCountry}
+              {shippingAddress || "Not provided"}
             </address>
             {order.trackingNumber && (
               <div className="mt-3 pt-3 border-t border-border">
