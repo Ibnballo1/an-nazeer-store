@@ -29,6 +29,13 @@
       "when": 1794850007089,
       "tag": "0003_location_based_pricing",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796715886999,
+      "tag": "0004_shocking_terrax",
+      "breakpoints": true
     }
   ]
 }

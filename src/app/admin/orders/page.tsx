@@ -112,7 +112,7 @@ export default async function AdminOrdersPage({ searchParams }: Props) {
                         {order.shippingName}
                       </p>
                       <p className="text-muted-foreground text-xs">
-                        {order.shippingEmail}
+                        {order.shippingEmail ?? "No email provided"}
                       </p>
                     </td>
                     <td className="px-5 py-3 text-xs text-muted-foreground">

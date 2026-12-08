@@ -36,7 +36,6 @@ export async function initOrderPayment(
   if (order.paymentStatus === "paid") {
     return { success: false, error: "This order has already been paid." };
   }
-
   // Verify ownership (auth user OR guest accessing their own order)
   const session = await auth.api.getSession({ headers: await headers() });
   const isOwner = session?.user.id === order.userId;
@@ -44,6 +43,12 @@ export async function initOrderPayment(
 
   if (!isOwner && !isGuest && session?.user.role !== "admin") {
     return { success: false, error: "Unauthorised." };
+  }
+  if (!order.shippingEmail) {
+    return {
+      success: false,
+      error: "An email address is required for Paystack payment.",
+    };
   }
 
   const reference = generatePaystackRef();
@@ -232,13 +237,18 @@ export async function initWhatsAppCheckout(
       )
       .join("\n");
 
+    const deliveryAddress =
+      [order.shippingAddress, order.shippingCity, order.shippingState]
+        .filter((part): part is string => Boolean(part))
+        .join(", ") || "Not provided";
+
     const message = `Hello! 👋 I would like to place an order:
 
 *Order ID:* #${order.orderNumber}
 *Customer:* ${order.shippingName}
 *Phone:* ${order.shippingPhone}
 *Pickup Location:* ${order.pickupLocation}
-*Delivery Address:* ${order.shippingAddress}, ${order.shippingCity}, ${order.shippingState}
+*Delivery Address:* ${deliveryAddress}
 
 *Order Items:*
 ${itemSummary}

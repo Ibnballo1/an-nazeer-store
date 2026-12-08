@@ -48,6 +48,15 @@ export async function createOrder(
   if (!shippingParsed.success) {
     return { success: false, error: shippingParsed.error.issues[0].message };
   }
+  if (
+    (process.env.NEXT_PUBLIC_CHECKOUT_MODE || "whatsapp") !== "whatsapp" &&
+    !shippingParsed.data.email
+  ) {
+    return {
+      success: false,
+      error: "An email address is required for Paystack checkout.",
+    };
+  }
 
   if (!input.items.length) {
     return { success: false, error: "Your cart is empty." };
@@ -102,7 +111,7 @@ export async function createOrder(
     return sum + getProductPriceForLocation(product, pickupLocation) * item.quantity;
   }, 0);
 
-  const shippingFee = calculateShippingFee(shippingParsed.data.state);
+  const shippingFee = calculateShippingFee(shippingParsed.data.state ?? "");
   const total = subtotal + shippingFee;
   const orderNumber = generateOrderNumber();
   const shipping = shippingParsed.data;
@@ -117,16 +126,16 @@ export async function createOrder(
           orderNumber,
           userId,
           // Guest fields
-          guestEmail: !userId ? shipping.email : null,
+          guestEmail: !userId ? (shipping.email ?? null) : null,
           guestName: !userId ? shipping.name : null,
           guestPhone: !userId ? shipping.phone : null,
           // Shipping snapshot
           shippingName: shipping.name,
-          shippingEmail: shipping.email,
+          shippingEmail: shipping.email ?? null,
           shippingPhone: shipping.phone,
-          shippingAddress: shipping.address,
-          shippingCity: shipping.city,
-          shippingState: shipping.state,
+          shippingAddress: shipping.address ?? null,
+          shippingCity: shipping.city ?? null,
+          shippingState: shipping.state ?? null,
           shippingCountry: shipping.country ?? "Nigeria",
           pickupLocation,
           // Totals

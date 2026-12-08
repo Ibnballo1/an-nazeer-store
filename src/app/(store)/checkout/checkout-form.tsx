@@ -6,7 +6,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createOrder } from "@/lib/actions/orders";
 import { initOrderPayment, initWhatsAppCheckout } from "@/lib/actions/payments";
-import { shippingSchema, type ShippingInput } from "@/lib/validations/checkout";
+import {
+  shippingSchema,
+  type ShippingInput,
+  type ShippingOutput,
+} from "@/lib/validations/checkout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -33,7 +37,7 @@ export function CheckoutForm({ cart }: { cart: Cart }) {
     useState<PickupLocation>(cart.pickupLocation);
   const [, startLocationUpdate] = useTransition();
 
-  const form = useForm<ShippingInput, undefined, ShippingInput>({
+  const form = useForm<ShippingInput, undefined, ShippingOutput>({
     resolver: zodResolver(shippingSchema),
     defaultValues: {
       name: "",
@@ -134,10 +138,13 @@ export function CheckoutForm({ cart }: { cart: Cart }) {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="email">Email (optional)</Label>
+                <Label htmlFor="email">
+                  Email {CHECKOUT_MODE === "whatsapp" ? "(optional)" : "*"}
+                </Label>
                 <Input
                   id="email"
                   type="email"
+                  required={CHECKOUT_MODE !== "whatsapp"}
                   placeholder="you@example.com"
                   className="placeholder:text-gray-400"
                   {...form.register("email")}

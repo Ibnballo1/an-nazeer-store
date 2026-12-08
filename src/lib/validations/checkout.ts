@@ -1,17 +1,27 @@
 import { z } from "zod";
 
+const optionalTrimmedString = z
+  .string()
+  .trim()
+  .transform((value) => value || undefined)
+  .optional();
+
+const optionalEmail = z
+  .string()
+  .trim()
+  .transform((value) => value || undefined)
+  .refine((value) => !value || z.email().safeParse(value).success, {
+    message: "Valid email required",
+  })
+  .optional();
+
 export const shippingSchema = z.object({
   name: z.string().trim().min(2, "Full name is required"),
-  email: z
-    .string()
-    .optional()
-    .refine((value) => !value || z.string().email().safeParse(value).success, {
-      message: "Valid email required",
-    }),
+  email: optionalEmail,
   phone: z.string().trim().min(10, "Valid phone number is required"),
-  address: z.string().trim().optional(),
-  city: z.string().trim().optional(),
-  state: z.string().trim().optional(),
+  address: optionalTrimmedString,
+  city: optionalTrimmedString,
+  state: optionalTrimmedString,
   country: z.string().trim().optional(),
 });
 

@@ -145,19 +145,26 @@ export default async function OrderDetailPage({ params }: Props) {
           </h2>
           <div className="text-sm text-muted-foreground space-y-1">
             <p className="font-medium text-foreground">{order.shippingName}</p>
-            <p>{order.shippingAddress}</p>
-            <p>
-              {order.shippingCity}, {order.shippingState}
-            </p>
+            {(order.shippingAddress ||
+              order.shippingCity ||
+              order.shippingState) && (
+              <p>
+                {[order.shippingAddress, order.shippingCity, order.shippingState]
+                  .filter((part): part is string => Boolean(part))
+                  .join(", ")}
+              </p>
+            )}
             <p>{order.shippingCountry}</p>
             <div className="flex flex-wrap gap-4 pt-2">
-              <a
-                href={`mailto:${order.shippingEmail}`}
-                className="flex items-center gap-1.5 text-xs hover:text-brand-green transition-colors"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                {order.shippingEmail}
-              </a>
+              {order.shippingEmail && (
+                <a
+                  href={`mailto:${order.shippingEmail}`}
+                  className="flex items-center gap-1.5 text-xs hover:text-brand-green transition-colors"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  {order.shippingEmail}
+                </a>
+              )}
               <a
                 href={`tel:${order.shippingPhone}`}
                 className="flex items-center gap-1.5 text-xs hover:text-brand-green transition-colors"

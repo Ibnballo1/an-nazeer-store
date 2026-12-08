@@ -37,7 +37,7 @@ export function AdminOrdersTable({ orders }: Props) {
     (o) =>
       o.orderNumber.toLowerCase().includes(search.toLowerCase()) ||
       o.shippingName.toLowerCase().includes(search.toLowerCase()) ||
-      o.shippingEmail.toLowerCase().includes(search.toLowerCase()),
+      (o.shippingEmail?.toLowerCase().includes(search.toLowerCase()) ?? false),
   );
 
   function handleStatusChange(
@@ -104,7 +104,7 @@ export function AdminOrdersTable({ orders }: Props) {
                     {order.shippingName}
                   </p>
                   <p className="text-xs text-stone-500">
-                    {order.shippingEmail}
+                    {order.shippingEmail ?? "No email provided"}
                   </p>
                 </td>
                 <td className="px-6 py-4 text-xs font-medium text-stone-600">

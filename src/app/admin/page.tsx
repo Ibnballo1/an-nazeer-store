@@ -34,7 +34,7 @@ interface RecentOrder {
   id: string;
   orderNumber: string;
   shippingName: string;
-  shippingEmail: string;
+  shippingEmail: string | null;
   createdAt: Date | string;
   total: number;
   status: string;
@@ -213,7 +213,7 @@ export default async function AdminDashboardPage() {
                       {order.shippingName}
                     </p>
                     <p className="text-muted-foreground text-xs truncate max-w-[140px]">
-                      {order.shippingEmail}
+                      {order.shippingEmail ?? "No email provided"}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-muted-foreground text-xs hidden md:table-cell">
